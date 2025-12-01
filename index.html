@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open Google every 5 seconds</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; padding: 2rem; }
+    button { padding: 0.6rem 1rem; margin-right: 0.5rem; font-size: 1rem; }
+    #status { margin-top: 1rem; color: #333; }
+  </style>
+</head>
+<body>
+  <h1>hey hi hello</h1>
+  <p>click start pls babi</p>
+  <button id="start">Start</button>
+  <button id="stop" disabled>Stop</button>
+  <p id="status">Idle.</p>
+
+  <script> 
+    let timerId = null;
+    const startBtn = document.getElementById('start');
+    const stopBtn = document.getElementById('stop');
+    const statusEl = document.getElementById('status');
+
+    function openTab() {
+      // 'noopener,noreferrer' for security; '_blank' opens a new tab
+      window.open('https://google.com', '_blank', 'noopener,noreferrer');
+    }
+
+    startBtn.addEventListener('click', () => {
+      if (timerId) return;
+      openTab();
+      timerId = setInterval(openTab, 5000);
+      startBtn.disabled = true;
+      stopBtn.disabled = false;
+      statusEl.textContent = 'ayo';
+    });
+
+    stopBtn.addEventListener('click', () => {
+      if (!timerId) return;
+      clearInterval(timerId);
+      timerId = null;
+      startBtn.disabled = false;
+      stopBtn.disabled = true;
+      statusEl.textContent = 'Stopped.';
+    });
+  </script>
+</body>
+</html>
