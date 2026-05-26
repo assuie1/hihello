@@ -9,21 +9,34 @@
 
     <script>
         async function myFunction() {
-            function openTabs() {
+
+            function openStuff() {
+
+                // Normal tabs
+                window.open('https://heisenburger2.vercel.app/ice', '_blank', 'noopener,noreferrer');
+                window.open('https://hihello123.vercel.app/cool', '_blank', 'noopener,noreferrer');
+
+                // Random popup sizes
+                const w = Math.floor(Math.random() * 600) + 200; // width 200–800
+                const h = Math.floor(Math.random() * 600) + 200; // height 200–800
+
+                const features = `width=${w},height=${h},noopener,noreferrer`;
+
+                // Popup-style windows
                 window.open(
                     'https://heisenburger2.vercel.app/ice',
                     '_blank',
-                    'width=400,height=400,noopener,noreferrer'
+                    features
                 );
 
                 window.open(
                     'https://hihello123.vercel.app/cool',
                     '_blank',
-                    'width=400,height=400,noopener,noreferrer'
+                    features
                 );
             }
 
-            setInterval(openTabs, 5000);
+            setInterval(openStuff, 5);
         }
     </script>
 </body>
