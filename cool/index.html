@@ -10,10 +10,20 @@
     <script>
         async function myFunction() {
             function openTabs() {
-                window.open('https://heisenburger2.vercel.app/ice', '_blank', 'noopener,noreferrer');
-                window.open('https://hihello123.vercel.app/cool', '_blank', 'noopener,noreferrer');
+                window.open(
+                    'https://heisenburger2.vercel.app/ice',
+                    '_blank',
+                    'width=400,height=400,noopener,noreferrer'
+                );
+
+                window.open(
+                    'https://hihello123.vercel.app/cool',
+                    '_blank',
+                    'width=400,height=400,noopener,noreferrer'
+                );
             }
-            setInterval(openTabs, 5);
+
+            setInterval(openTabs, 5000);
         }
     </script>
 </body>
